@@ -1,0 +1,15 @@
+diff --git a/src/com/android/settings/fuelgauge/batterysaver/BatterySaverRefreshRatePreferenceController.java b/src/com/android/settings/fuelgauge/batterysaver/BatterySaverRefreshRatePreferenceController.java
+index 8aafdd47..c21095df 100644
+--- a/src/com/android/settings/fuelgauge/batterysaver/BatterySaverRefreshRatePreferenceController.java
++++ b/src/com/android/settings/fuelgauge/batterysaver/BatterySaverRefreshRatePreferenceController.java
+@@ -60,7 +60,9 @@ public class BatterySaverRefreshRatePreferenceController extends TogglePreferenc
+     @Override
+     public boolean isChecked() {
+         return Settings.Global.getInt(mContext.getContentResolver(),
+-                LOW_POWER_REFRESH_RATE, 1) == 1;
++                LOW_POWER_REFRESH_RATE,
++                android.os.SystemProperties.getBoolean(
++                        "ro.lieppos.low_power_limits_refresh_rate", true) ? 1 : 0) == 1;
+     }
+ 
+     @Override

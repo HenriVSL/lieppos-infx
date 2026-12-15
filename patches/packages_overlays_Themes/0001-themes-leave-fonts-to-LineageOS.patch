@@ -1,0 +1,18 @@
+diff --git a/themes.mk b/themes.mk
+index 0d85177..6ca7587 100644
+--- a/themes.mk
++++ b/themes.mk
+@@ -178,7 +178,6 @@ LOCAL_PATH := packages/overlays/Themes
+ PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,$(LOCAL_PATH)/prebuilt/product/fonts,$(TARGET_COPY_OUT_PRODUCT)/fonts)
+ 
+ PRODUCT_COPY_FILES += \
+-    $(LOCAL_PATH)/prebuilt/product/etc/fonts_customization.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization.xml \
+     $(LOCAL_PATH)/prebuilt/product/etc/fonts_customization_emoji_ios.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization_emoji_ios.xml \
+     $(LOCAL_PATH)/prebuilt/product/etc/fonts_customization_emoji_samsung.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization_emoji_samsung.xml
+ 
+@@ -213,3 +212,5 @@ PRODUCT_PACKAGES += \
+ # Lockscreen
+ PRODUCT_PACKAGES += \
+       MonetBouncer
++# fonts_customization.xml with the theme font families comes from
++# packages/overlays/Lineage (LieppOS infx branch), which installs that path.

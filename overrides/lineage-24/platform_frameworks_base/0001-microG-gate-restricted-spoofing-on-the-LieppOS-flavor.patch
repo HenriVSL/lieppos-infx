@@ -1,0 +1,54 @@
+diff --git a/core/java/com/android/internal/content/MicrogUtils.java b/core/java/com/android/internal/content/MicrogUtils.java
+index 835d89a40817..a6af2b591e40 100644
+--- a/core/java/com/android/internal/content/MicrogUtils.java
++++ b/core/java/com/android/internal/content/MicrogUtils.java
+@@ -15,6 +15,7 @@ import android.content.pm.Signature;
+ import android.content.pm.SigningDetails;
+ import android.content.pm.SigningInfo;
+ import android.os.Bundle;
++import android.os.SystemProperties;
+ import android.text.TextUtils;
+ import android.util.Slog;
+ 
+@@ -45,6 +46,22 @@ public final class MicrogUtils {
+ 
+     public static native boolean isDebuggable();
+ 
++    // LieppOS: the build flavor decides, not ro.debuggable. microG flavors set
++    // ro.lieppos.microg_restricted_spoofing=true (so user builds work too);
++    // the vanilla and gapps flavors set it to false (so a user-installed microG
++    // or ReVanced GmsCore cannot spoof). Unset keeps the LineageOS behaviour.
++    private static volatile Boolean sMicrogSpoofingEnabled;
++
++    private static boolean isMicrogSpoofingEnabled() {
++        Boolean enabled = sMicrogSpoofingEnabled;
++        if (enabled == null) {
++            enabled = SystemProperties.getBoolean("ro.lieppos.microg_restricted_spoofing",
++                    isDebuggable());
++            sMicrogSpoofingEnabled = enabled;
++        }
++        return enabled;
++    }
++
+     private static boolean isMicrogPackageName(@Nullable String packageName) {
+         return COMPANION_PACKAGE_NAME.equals(packageName)
+                 || SERVICES_PACKAGE_NAME.equals(packageName);
+@@ -65,7 +82,7 @@ public final class MicrogUtils {
+      */
+     public static boolean isMicrogSigned(@NonNull AndroidPackage pkg) {
+         SigningDetails signingDetails = pkg.getSigningDetails();
+-        return isMicrogPackageName(pkg.getPackageName())
++        return isMicrogSpoofingEnabled() && isMicrogPackageName(pkg.getPackageName())
+                 && signingDetails != null
+                 && Signature.areExactMatch(signingDetails, new Signature[]{REAL_SIGNATURE});
+     }
+@@ -75,7 +92,8 @@ public final class MicrogUtils {
+      * pinned, by one of {@link #REVANCED_SIGNATURES}.
+      */
+     public static boolean isRevancedServices(@NonNull AndroidPackage pkg) {
+-        if (!REVANCED_SERVICES_PACKAGE_NAME.equals(pkg.getPackageName())) {
++        if (!isMicrogSpoofingEnabled()
++                || !REVANCED_SERVICES_PACKAGE_NAME.equals(pkg.getPackageName())) {
+             return false;
+         }
+         if (REVANCED_SIGNATURES.length == 0) {

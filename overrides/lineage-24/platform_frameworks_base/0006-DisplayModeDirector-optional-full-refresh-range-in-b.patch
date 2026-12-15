@@ -1,0 +1,26 @@
+diff --git a/services/core/java/com/android/server/display/mode/DisplayModeDirector.java b/services/core/java/com/android/server/display/mode/DisplayModeDirector.java
+index f68f073a19f7..1d7c27d0f08b 100644
+--- a/services/core/java/com/android/server/display/mode/DisplayModeDirector.java
++++ b/services/core/java/com/android/server/display/mode/DisplayModeDirector.java
+@@ -1046,7 +1046,7 @@ public class DisplayModeDirector {
+         private final Uri mMatchContentFrameRateSetting =
+                 Settings.Secure.getUriFor(Settings.Secure.MATCH_CONTENT_FRAME_RATE);
+         private final Uri mLowPowerRefreshRateSetting =
+-                Settings.System.getUriFor(Settings.System.LOW_POWER_REFRESH_RATE);
++                Settings.Global.getUriFor(Settings.Global.LOW_POWER_REFRESH_RATE);
+ 
+         private final Context mContext;
+         private final Handler mHandler;
+@@ -1200,8 +1200,11 @@ public class DisplayModeDirector {
+         private void updateLowPowerModeSettingLocked() {
+             mIsLowPower = Settings.Global.getInt(mContext.getContentResolver(),
+                     Settings.Global.LOW_POWER_MODE, 0 /*default*/) != 0;
++            // LieppOS: ro.lieppos.low_power_limits_refresh_rate=false makes battery saver keep
++            // the full refresh range by default; the user switch still overrides it.
+             final boolean shouldSwitchRefreshRate = Settings.Global.getInt(mContext.getContentResolver(),
+-                    Settings.Global.LOW_POWER_REFRESH_RATE, 1 /*default*/) != 0;
++                    Settings.Global.LOW_POWER_REFRESH_RATE, SystemProperties.getBoolean(
++                            "ro.lieppos.low_power_limits_refresh_rate", true) ? 1 : 0) != 0;
+             final Vote vote;
+             if (mIsLowPower && shouldSwitchRefreshRate) {
+                 vote = Vote.forRenderFrameRates(0f, 60f);

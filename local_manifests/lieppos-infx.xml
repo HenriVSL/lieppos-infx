@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LieppOS with Project Infinity X features (HenriVSL/lieppos-infx).
+  Copy into .repo/local_manifests/ next to lieppos.xml (which defines the
+  "henrivsl" remote), repo sync, then run lieppos-infx/apply.sh <flavor>.
+  Remove this file and sync again to go back to plain LieppOS.
+-->
+<manifest>
+  <remote name="infinity-x" fetch="https://github.com/ProjectInfinity-X" />
+
+  <!-- LineageOS projects carrying the Infinity X changes: HenriVSL forks, branch infx -->
+  <remove-project name="LineageOS/android_build_soong" />
+  <project path="build/soong" name="android_build_soong" remote="henrivsl" revision="infx" groups="pdk,sysui-studio,tradefed" />
+  <remove-project name="LineageOS/android_device_lineage_sepolicy" />
+  <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="henrivsl" revision="infx" />
+  <remove-project name="LineageOS/android_frameworks_av" />
+  <project path="frameworks/av" name="android_frameworks_av" remote="henrivsl" revision="infx" groups="pdk,sysui-studio" />
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="henrivsl" revision="infx" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_frameworks_libs_systemui" />
+  <project path="frameworks/libs/systemui" name="android_frameworks_libs_systemui" remote="henrivsl" revision="infx" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_frameworks_native" />
+  <project path="frameworks/native" name="android_frameworks_native" remote="henrivsl" revision="infx" groups="pdk,sysui-studio" />
+  <remove-project name="LineageOS/android_frameworks_opt_telephony" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="henrivsl" revision="infx" groups="pdk,sysui-studio" />
+  <remove-project name="LineageOS/android_lineage-sdk" />
+  <project path="lineage-sdk" name="android_lineage-sdk" remote="henrivsl" revision="infx" />
+  <remove-project name="LineageOS/android_packages_apps_Launcher3" />
+  <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" remote="henrivsl" revision="infx" groups="pdk-cw-tvc,pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_packages_apps_LineageParts" />
+  <project path="packages/apps/LineageParts" name="android_packages_apps_LineageParts" remote="henrivsl" revision="infx" />
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="henrivsl" revision="infx" groups="pdk-cw-tvc,pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_packages_apps_ThemePicker" />
+  <project path="packages/apps/ThemePicker" name="android_packages_apps_ThemePicker" remote="henrivsl" revision="infx" groups="pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_packages_apps_WallpaperPicker2" />
+  <project path="packages/apps/WallpaperPicker2" name="android_packages_apps_WallpaperPicker2" remote="henrivsl" revision="infx" groups="pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_packages_modules_Bluetooth" />
+  <project path="packages/modules/Bluetooth" name="android_packages_modules_Bluetooth" remote="henrivsl" revision="infx" groups="pdk" />
+  <remove-project name="LineageOS/android_packages_modules_Connectivity" />
+  <project path="packages/modules/Connectivity" name="android_packages_modules_Connectivity" remote="henrivsl" revision="infx" groups="pdk-cw-fs,pdk-fs" />
+  <remove-project name="LineageOS/android_packages_modules_Wifi" />
+  <project path="packages/modules/Wifi" name="android_packages_modules_Wifi" remote="henrivsl" revision="infx" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project name="LineageOS/android_packages_overlays_Lineage" />
+  <project path="packages/overlays/Lineage" name="android_packages_overlays_Lineage" remote="henrivsl" revision="infx" />
+  <remove-project name="LineageOS/android_packages_services_Telecomm" />
+  <project path="packages/services/Telecomm" name="android_packages_services_Telecomm" remote="henrivsl" revision="infx" groups="pdk-cw-fs,pdk-fs" />
+  <remove-project name="LineageOS/android_system_core" />
+  <project path="system/core" name="android_system_core" remote="henrivsl" revision="infx" groups="pdk" />
+  <remove-project name="LineageOS/android_system_sepolicy" />
+  <project path="system/sepolicy" name="android_system_sepolicy" remote="henrivsl" revision="infx" groups="pdk" />
+
+  <!-- Infinity X settings app: a history-less upstream snapshot, so hosted as a HenriVSL repo -->
+  <project path="packages/apps/InfinitySuite" name="android_packages_apps_InfinitySuite" remote="henrivsl" revision="infx" />
+
+  <!-- Infinity X repos used as published, pinned to the tested commits (patches/ adjusts Themes) -->
+  <project path="external/FadingEdgeLayout" name="external_FadingEdgeLayout" remote="infinity-x" revision="0165827a1c0c7076faa236fb01dcd5f877595ecf" upstream="17" />
+  <project path="packages/apps/FaceUnlock" name="packages_apps_FaceUnlock" remote="infinity-x" revision="a2b13912d57da7c5797889ca393cb6022b9a01a6" upstream="17" />
+  <project path="packages/apps/LMOFreeform" name="packages_apps_LMOFreeform" remote="infinity-x" revision="f9dfca0db0c9f36c9e44d3296213463580ff2168" upstream="17" />
+  <project path="packages/apps/OmniStyle" name="packages_apps_OmniStyle" remote="infinity-x" revision="3504c6f1a6b881bed68f8672e6db84b629d0b943" upstream="17" />
+  <project path="packages/apps/Sandbox" name="packages_apps_Sandbox" remote="infinity-x" revision="fecb1472cbb3e0227e96ddda255be798900f9b97" upstream="17" />
+  <project path="packages/apps/ThemeStore" name="packages_apps_ThemeStore" remote="infinity-x" revision="3236ff697cec0ef49ff60b732d3ffd5a0aa89671" upstream="17" />
+  <project path="packages/overlays/Themes" name="packages_overlays_Themes" remote="infinity-x" revision="4023a20b2b16f75e07048f794fea7220a6fb35e4" upstream="17" />
+  <project path="packages/services/AxQuickLook" name="packages_services_AxQuickLook" remote="infinity-x" revision="bf7589ac0fbd0ccc80a7eecb02467c6869454132" upstream="17" />
+  <project path="vendor/extras" name="vendor_extras" remote="infinity-x" revision="86f47af591bb4e890f04f0f3876b3833b5e5d2fd" upstream="17" />
+  <project path="vendor/support" name="vendor_support" remote="infinity-x" revision="fc0e760e0d044ea5fa8bd6cdce052fc028991290" upstream="17" />
+</manifest>
