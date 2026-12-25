@@ -1,8 +1,9 @@
 # lieppos-infx
 
 [Project Infinity X](https://github.com/ProjectInfinity-X) features for
-LieppOS 24.0 (LineageOS 24.0, Android 17) on the Ulefone Armor 29 Pro Thermal
-(`gq5012bf1`).
+LieppOS 24.0 (LineageOS 24.0, Android 17). Device-neutral; first built and
+tested on the Ulefone Armor 29 Pro Thermal (`gq5012bf1`). See
+[STATUS.md](STATUS.md) for what has been tested on which phone.
 
 This repo holds no Infinity X code itself. It has three parts:
 
@@ -12,8 +13,8 @@ This repo holds no Infinity X code itself. It has three parts:
   - It adds InfinitySuite, also from HenriVSL (see below).
   - It adds ten Infinity X repos straight from upstream, each pinned to the
     commit this build was tested with.
-- **`overrides/`**: Infinity X versions of three LieppOS patches whose code
-  Infinity X changed.
+- **`overrides/`**: Infinity X versions of LieppOS patches whose code
+  Infinity X changed (`overrides/lineage-24/` for `vendor/lieppos`).
 - **`patches/`**: small adjustments to the pinned upstream repos.
 
 ## What is included
@@ -42,14 +43,15 @@ cd ~/android/lineage
 git clone https://github.com/HenriVSL/lieppos-infx ../lieppos-infx
 cp ../lieppos-infx/local_manifests/lieppos-infx.xml .repo/local_manifests/
 repo sync -c -j8 --force-sync
-../lieppos-infx/apply.sh gapps     # instead of lieppos-prepare.sh + apply-patches.sh
+../lieppos-infx/apply.sh gapps device/ulefone/gq5012bf1   # instead of lieppos-prepare.sh + apply-patches.sh
 export LIEPPOS_FLAVOR=gapps    # same flavor as given to apply.sh
 source build/envsetup.sh
 lunch lineage_gq5012bf1 cp2a userdebug
 m superimage
 ```
 
-`apply.sh` runs the usual LieppOS patch scripts, using `overrides/` through
+`apply.sh` runs the usual LieppOS patch scripts (`vendor/lieppos`, then the
+given device tree's `tools/apply-patches.sh`), using `overrides/` through
 `LIEPPOS_PATCH_OVERRIDES`. It then applies `patches/`. It is safe to run
 again: steps that are already done are skipped.
 
